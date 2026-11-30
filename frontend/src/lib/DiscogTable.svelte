@@ -37,19 +37,19 @@ let sorted = $derived(
 );
 </script>
 
-<table class="[&_td]:py-1.5 [&_th]:py-1.5 w-full table-auto text-sm border-collapse">
+<table class="data-table">
   <thead>
     <tr class="border-b-2">
-      <th class="text-left pr-4" onclick={() => setSort("artists")}>by</th>
-      <th class="text-left px-4" onclick={() => setSort("title")}>title</th>
-      <th class="text-left px-4" onclick={() => setSort("label_name")}>
+      <th onclick={() => setSort("artists")}>by</th>
+      <th onclick={() => setSort("title")}>title</th>
+      <th onclick={() => setSort("label_name")}>
         label
       </th>
-      <th class="text-left px-4" onclick={() => setSort("medium")}>on</th>
-      <th class="text-left px-4" onclick={() => setSort("release_type")}>is</th>
-      <th class="text-left px-4" onclick={() => setSort("cat_no")}>cat</th>
-      <th class="text-left px-4" onclick={() => setSort("released")}>year</th>
-      <th class="text-left pl-4" onclick={() => setSort("value")}>value</th>
+      <th onclick={() => setSort("medium")}>on</th>
+      <th onclick={() => setSort("release_type")}>is</th>
+      <th onclick={() => setSort("cat_no")}>cat</th>
+      <th onclick={() => setSort("released")}>year</th>
+      <th onclick={() => setSort("value")}>value</th>
     </tr>
   </thead>
   <tbody>

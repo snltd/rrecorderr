@@ -9,7 +9,7 @@ let { release, page, currentId }: {
 } = $props();
 </script>
 
-<tr class="align-top border-b-1 border-gray-400 hover:bg-gray-100">
+<tr>
   <td class="pr-4">
     {#if release.artists.length === 1}
       {#if page === "label"}
@@ -62,5 +62,5 @@ let { release, page, currentId }: {
   <td class="px-3">{release.release_type}</td>
   <td class="px-3">{release.cat_no.replace(" ", "").toLowerCase()}</td>
   <td class="px-3">{release.released}</td>
-  <td class="pl-4">£{release.value.toFixed(2)}</td>
+  <td class="pl-4 text-right">£{release.value.toFixed(2)}</td>
 </tr>

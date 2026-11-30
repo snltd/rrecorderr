@@ -9,3 +9,21 @@
 body {
   @apply bg-white;
 }
+
+@layer components {
+  .data-table {
+    @apply w-full table-auto border-collapse text-sm;
+  }
+
+  .data-table th {
+    @apply px-3 font-semibold text-left border-b-2;
+  }
+
+  .data-table td {
+    @apply px-3 py-1.5;
+  }
+
+  .data-table tr {
+    @apply align-top border-b-1 border-gray-400 hover:bg-gray-100
+  }
+}

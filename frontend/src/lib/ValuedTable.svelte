@@ -5,7 +5,7 @@ import ValuedRow from "#lib/ValuedRow.svelte";
 let { releases }: ValuedRelease[] = $props();
 </script>
 
-<table class="border-separate border-spacing-2 border border-gray-400 dark:border-gray-500">
+<table class="data-table">
   <thead>
     <tr>
       <th>artist</th>
@@ -13,7 +13,7 @@ let { releases }: ValuedRelease[] = $props();
       <th>label</th>
       <th>type</th>
       <th>catalogue</th>
-      <th>Estimated</th>
+      <th onclick={() => setSort("value_estimated")}>Estimated</th>
       <th>UK</th>
       <th>World</th>
     </tr>
