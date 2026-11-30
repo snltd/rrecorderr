@@ -1,7 +1,6 @@
 # Start API and frontend on local host
 [parallel]
-run-dev:
-    run-dev-api run-dev-ui
+run-dev: run-dev-api run-dev-ui
 
 # Start API on local host
 run-dev-api:

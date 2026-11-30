@@ -53,7 +53,7 @@ let sorted = $derived(
     </tr>
   </thead>
   <tbody>
-    {#each sorted as release}
+    {#each sorted as release (release.id)}
       <DiscogRow {release} {page} {currentId} />
     {/each}
   </tbody>

@@ -36,3 +36,12 @@ export interface Label {
   id: number;
   name: string;
 }
+
+export interface PageProps {
+  artistInitials: string[];
+  labelInitials: string[];
+  artists: string[];
+  labels: string[];
+  media: string[];
+  prefix: string;
+}

@@ -1,6 +1,11 @@
 @import "tailwindcss";
 
 @theme {
+  --font-sans: 'IBM Plex Mono', sans-serif;
   --font-display: 'IBM Plex Mono', sans-serif;
   --font-body: 'IBM Plex Mono', serif;
+}
+
+body {
+  @apply bg-white;
 }

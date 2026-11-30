@@ -1,20 +1,26 @@
 <script lang="ts">
-let { label, base, letters }: {
+let { label, base, letters, allInitials }: {
   label: string;
   base: string;
   letters: string[];
+  allInitials: string[];
 } = $props();
 </script>
 
-<div class="flex items-baseline gap-3">
-  <span class="w-16 font-display text-sm uppercase text-stone-500">{
-    label
-  }</span>
-  <span class="flex flex-wrap gap-x-2 font-body">
-    {#each letters as letter}
-      <a href="{base}/{encodeURIComponent(letter)}" class="hover:underline">{
-        letter
-      }</a>
-    {/each}
-  </span>
-</div>
+<dt class="">{label}</dt>
+<dd class="flex flex-wrap items-start gap-x-1 uppercase">
+  {#each allInitials as initial}
+    {#if letters.includes(initial)}
+      <a
+        href="{base}/{encodeURIComponent(initial)}"
+        class="flex size-5 items-center justify-center border-1 hover:bg-gray-300"
+      >{initial}</a>
+    {:else}
+      <span
+        class="flex size-5 items-center justify-center border-1 border-gray-400"
+      >
+        &nbsp;
+      </span>
+    {/if}
+  {/each}
+</dd>
