@@ -18,3 +18,9 @@ build:
 regen-sqlx:
     cd crates/api && cargo sqlx prepare
     cd crates/assay && cargo sqlx prepare
+
+# Test and check everything
+test:
+    cd frontend && npm run check
+    cargo clippy
+    cargo nextest run --include-ignored=all

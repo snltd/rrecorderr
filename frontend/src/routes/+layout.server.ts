@@ -1,4 +1,4 @@
-import { apiGet } from '#lib/server/api';
+import { apiGet } from '#lib/server/api.ts';
 
 export async function load() {
   const [artistInitials, labelInitials, media] = await Promise.all([

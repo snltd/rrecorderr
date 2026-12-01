@@ -1,5 +1,5 @@
-import { apiGet } from '#lib/server/api';
-import { Artist } from '#lib/types';
+import { apiGet } from '#lib/server/api.ts';
+import type { Artist } from '#lib/bindings/Artist.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ params }) => {

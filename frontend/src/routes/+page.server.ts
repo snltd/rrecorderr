@@ -1,6 +1,7 @@
-import { apiGet } from '#lib/server/api';
+import { apiGet } from '#lib/server/api.ts';
+import type { PageServerLoad } from './$types';
 
-export async function load({ params, fetch }) {
+export const load: PageServerLoad = async () => {
   const prefixes = await apiGet('/initials/artists');
   return { prefixes };
 }

@@ -1,10 +1,10 @@
 <script lang="ts">
-import type { Release } from "#lib/types";
-import { formatCatNo, formatCurrency } from "#lib/format";
-let expanded = $state({});
+import type { RecordWithArtists } from "#lib/bindings/RecordWithArtists.ts";
+import { formatCatNo, formatCurrency } from "#lib/format.ts";
+let expanded: Record<number, boolean> = $state({});
 
 let { release, page, currentId }: {
-  release: Release;
+  release: RecordWithArtists;
   page: "artist" | "label";
   currentId: number;
 } = $props();
@@ -20,7 +20,7 @@ let { release, page, currentId }: {
       {:else}
         {release.artists[0].name}
       {/if}
-  {:else if (release.artists.length === 3 && expanded[release.id] == null) || expanded[release.id]}
+  {:else if expanded[release.id] || (release.artists.length === 3 && expanded[release.id] == null)}
   <ul class="list-['/_'] list-outside pl-5 space-y-1">
     {#each release.artists.filter(a => a.name != "Various") as artist}
       <li>

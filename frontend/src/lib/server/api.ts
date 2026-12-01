@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
-// import { env } from '$env/dynamic/private';
+import { env } from '$env/dynamic/private';
 
-export const API = process.env.API_URL ?? 'http://localhost:3456';
+export const API = env.API_URL ?? 'http://localhost:3456';
 
 export async function apiGet<T>(path: string): Promise<T> {
   const response = await fetch(`${API}${path}`);

@@ -1,8 +1,9 @@
-import type { Release } from '#lib/types';
-import { apiGet } from '#lib/server/api';
+import { apiGet } from '#lib/server/api.ts';
+import type { RecordWithArtists } from '#lib/bindings/RecordWithArtists.ts';
+import type { PageServerLoad } from './$types';
 
-export async function load({ params, fetch }) {
-  const releases = await apiGet<Release[]>(
+export const load: PageServerLoad = async ({ params }) => {
+  const releases = await apiGet<RecordWithArtists[]>(
     `/discog/label/${encodeURIComponent(params.label_id)}`,
   );
   return { releases };

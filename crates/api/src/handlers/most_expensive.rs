@@ -4,14 +4,17 @@ use axum::extract::{Path, State};
 use axum::http::StatusCode;
 use serde::{Deserialize, Serialize};
 use sqlx::PgPool;
+use ts_rs::TS;
 
-#[derive(Debug, Clone, Serialize, Deserialize, sqlx::FromRow)]
+#[derive(TS, Debug, Clone, Serialize, Deserialize, sqlx::FromRow)]
+#[ts(export)]
 pub struct ValuedRecord {
     pub id: i32,
     pub title: Option<String>,
     pub label_id: i32,
     pub label_name: Option<String>,
     pub cat_no: Option<String>,
+    #[ts(as = "Vec<Artist>")]
     pub artists: sqlx::types::Json<Vec<Artist>>,
     pub release_type: ReleaseType,
     pub medium: Medium,

@@ -32,13 +32,13 @@ const allInitials = $derived(
       label="artist"
       base="/artists"
       letters={data.artistInitials}
-      allInitials={allInitials}
+      allInitials={[...allInitials]}
     />
     <AlphaLinks
       label="label"
       base="/labels"
       letters={data.labelInitials}
-      allInitials={allInitials}
+      allInitials={[...allInitials]}
     />
     <ValueLinks label="valued" media={data.media} />
   </dl>

@@ -1,9 +1,9 @@
 <script lang="ts">
-import { Sorter } from "#lib/sorter.svelte";
-import type { ValuedRelease } from "#lib/types";
+import type { ValuedRecord } from "#lib/bindings/ValuedRecord.ts";
+import { Sorter } from "#lib/sorter.svelte.ts";
 import ValuedRow from "#lib/ValuedRow.svelte";
 
-let { releases }: ValuedRelease[] = $props();
+let { releases }: ValuedRecord[] = $props();
 const sorter = new Sorter(() => releases, "value_cheapest_uk", "desc");
 </script>
 

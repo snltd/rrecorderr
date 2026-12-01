@@ -1,5 +1,5 @@
 <script lang="ts">
-import { formatCatNo, formatCurrency } from "#lib/format";
+import { formatCatNo, formatCurrency } from "#lib/format.ts";
 let { release } = $props();
 </script>
 

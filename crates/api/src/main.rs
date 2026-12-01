@@ -40,6 +40,7 @@ async fn main() {
         .route("/discog/artist/{id}", get(handlers::discography::artist))
         .route("/discog/label/{id}", get(handlers::discography::label))
         .route("/media", get(handlers::media_types::list))
+        .route("/record/{id}", get(handlers::one_record::one_record))
         .route(
             "/most_expensive/{medium}/{limit}",
             get(handlers::most_expensive::most_expensive),

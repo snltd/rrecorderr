@@ -1,6 +1,7 @@
 // use bigdecimal::BigDecimal;
 // use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
+use ts_rs::TS;
 
 // #[derive(Debug, sqlx::FromRow, Serialize)]
 // pub struct Record {
@@ -27,8 +28,9 @@ use serde::{Deserialize, Serialize};
 // pub discogs_cheapest_world: Option<BigDecimal>,
 // }
 
-#[derive(Debug, Clone, sqlx::Type, Serialize, Deserialize, strum::EnumIter, strum::Display)]
+#[derive(TS, Debug, Clone, sqlx::Type, Serialize, Deserialize, strum::EnumIter, strum::Display)]
 #[sqlx(type_name = "medium", rename_all = "lowercase")]
+#[ts(export)]
 pub enum Medium {
     #[serde(rename = "10 inch vinyl")]
     #[sqlx(rename = "10 inch vinyl")]
@@ -84,8 +86,9 @@ pub enum Medium {
     Dvd,
 }
 
-#[derive(Debug, Clone, sqlx::Type, Serialize, Deserialize)]
+#[derive(TS, Debug, Clone, sqlx::Type, Serialize, Deserialize)]
 #[sqlx(type_name = "release_type", rename_all = "lowercase")]
+#[ts(export)]
 pub enum ReleaseType {
     #[serde(rename = "box set")]
     #[sqlx(rename = "box set")]
@@ -110,13 +113,15 @@ pub enum ReleaseType {
     LpSplit,
 }
 
-#[derive(Debug, Clone, sqlx::Type, Serialize, Deserialize)]
+#[derive(Debug, TS, Clone, sqlx::Type, Serialize, Deserialize)]
+#[ts(export)]
 pub struct Artist {
     pub id: i32,
     pub name: String,
 }
 
-#[derive(Debug, Clone, sqlx::Type, Serialize, Deserialize)]
+#[derive(Debug, TS, Clone, sqlx::Type, Serialize, Deserialize)]
+#[ts(export)]
 pub struct Label {
     pub id: i32,
     pub name: String,

@@ -1,10 +1,10 @@
 <script lang="ts">
+import type { RecordWithArtists } from "#lib/bindings/RecordWithArtists.ts";
 import DiscogRow from "#lib/DiscogRow.svelte";
-import { Sorter } from "#lib/sorter.svelte";
-import type { Release } from "#lib/types";
+import { Sorter } from "#lib/sorter.svelte.ts";
 
 let { releases, page, currentId }: {
-  releases: Release[];
+  releases: RecordWithArtists[];
   page: "artist" | "label";
   currentId: number;
 } = $props();
