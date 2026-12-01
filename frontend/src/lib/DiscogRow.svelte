@@ -34,10 +34,9 @@ let { release, page, currentId }: {
   </ul>
     <div>
       <button
-      type="button"
-    class="cursor-pointer pl-5"
-    onclick={() => (expanded[release.id] = false)}>
-    ^
+        type="button"
+        class="cursor-pointer pl-5"
+        onclick={() => (expanded[release.id] = false)}>^</button>
       </div>
 {:else}
     Various
@@ -45,9 +44,7 @@ let { release, page, currentId }: {
     type="button"
     class="cursor-pointer "
     onclick={() => (expanded[release.id] = true)}
-  >
-   ...
-  </button>
+  >...</button>
 {/if}
 </td>
 

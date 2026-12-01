@@ -83,7 +83,7 @@ pub async fn label(
             r.cat_no,
             r.released,
             r.notes,
-            CAST(r.discogs_vgplus_value AS FLOAT8) as value,
+            CAST(r.discogs_cheapest_uk AS FLOAT8) as value,
             jsonb_agg(
                 jsonb_build_object(
                     'id', a.id,

@@ -1,7 +1,7 @@
 <script lang="ts">
 let { data } = $props();
 
-const currentLetter = data.prefix;
+const currentLetter = $derived(data.prefix);
 
 const groups = $derived.by(() => {
   const map = new Map();

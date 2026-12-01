@@ -4,10 +4,12 @@ import AlphaLinks from "#lib/AlphaLinks.svelte";
 import ValueLinks from "#lib/ValueLinks.svelte";
 
 let { data, children } = $props();
-const allInitials = new Set(data.artistInitials.concat(data.labelInitials));
+const allInitials = $derived(
+  new Set(data.artistInitials.concat(data.labelInitials)),
+);
 </script>
 
-<header class="flex items-start gap-4 border-b border-stone-300 px-4 py-3 bg-stone-50 sticky top-0">
+<header class="shadow-md sticky top-0 z-10 flex items-start gap-4 bg-stone-50/80 px-4 py-3 backdrop-blur-md">
   <a
     href="/"
     class="font-display text-6xl self-stretch flex items-center"
