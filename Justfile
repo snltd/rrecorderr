@@ -19,8 +19,7 @@ regen-sqlx:
     cd crates/api && cargo sqlx prepare
     cd crates/assay && cargo sqlx prepare
 
-# Test and check everything
-test:
+# Check the frontend looks OK
+check-frontend:
+    cd frontend && biome check
     cd frontend && npm run check
-    cargo clippy
-    cargo nextest run --include-ignored=all
