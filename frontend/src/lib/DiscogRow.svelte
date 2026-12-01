@@ -1,12 +1,17 @@
 <script lang="ts">
 import type { Release } from "#lib/types";
+import { formatCatNo, formatCurrency } from "#lib/format";
+let expanded = $state({});
 
-let { release, page }: { release: Release; page: "artist" | "label" } =
-  $props();
+let { release, page, currentId }: {
+  release: Release;
+  page: "artist" | "label";
+  currentId: number;
+} = $props();
 </script>
 
 <tr>
-  <td>
+  <td class="pr-4">
     {#if release.artists.length === 1}
       {#if page === "label"}
         <a href="/discog/artist/{release.artists[0].id}">{
@@ -15,12 +20,35 @@ let { release, page }: { release: Release; page: "artist" | "label" } =
       {:else}
         {release.artists[0].name}
       {/if}
-    {:else}
-      Various
-    {/if}
-  </td>
+  {:else if (release.artists.length === 3 && expanded[release.id] == null) || expanded[release.id]}
+  <ul class="list-['/_'] list-outside pl-5 space-y-1">
+    {#each release.artists.filter(a => a.name != "Various") as artist}
+      <li>
+        {#if artist.id !== currentId}
+          <a href="/discog/artist/{artist.id}">{artist.name}</a>
+        {:else}
+          {artist.name}
+        {/if}
+      </li>
+    {/each}
+  </ul>
+    <div>
+      <button
+        type="button"
+        class="cursor-pointer pl-5"
+        onclick={() => (expanded[release.id] = false)}>^</button>
+      </div>
+{:else}
+    Various
+  <button
+    type="button"
+    class="cursor-pointer "
+    onclick={() => (expanded[release.id] = true)}
+  >...</button>
+{/if}
+</td>
 
-  <td>{release.title}</td>
+  <td><i>{release.title}</i></td>
   <td>
     {#if page === "artist"}
       <a href="/discog/label/{release.label_id}">{release.label_name}</a>
@@ -28,9 +56,9 @@ let { release, page }: { release: Release; page: "artist" | "label" } =
       {release.label_name}
     {/if}
   </td>
-  <td>{release.medium}</td>
+  <td>{release.medium.replace(" inch vinyl", "\"")}</td>
   <td>{release.release_type}</td>
-  <td>{release.cat_no}</td>
+  <td>{formatCatNo(release.cat_no)}</td>
   <td>{release.released}</td>
-  <td>£{release.value}</td>
+  <td class="pl-4 text-right">{formatCurrency(release.value)}</td>
 </tr>

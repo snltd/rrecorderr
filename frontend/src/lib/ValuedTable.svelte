@@ -1,11 +1,13 @@
 <script lang="ts">
+import { Sorter } from "#lib/sorter.svelte";
 import type { ValuedRelease } from "#lib/types";
 import ValuedRow from "#lib/ValuedRow.svelte";
 
 let { releases }: ValuedRelease[] = $props();
+const sorter = new Sorter(() => releases, "value_cheapest_uk", "desc");
 </script>
 
-<table class="border-separate border-spacing-2 border border-gray-400 dark:border-gray-500">
+<table class="data-table">
   <thead>
     <tr>
       <th>artist</th>
@@ -13,13 +15,13 @@ let { releases }: ValuedRelease[] = $props();
       <th>label</th>
       <th>type</th>
       <th>catalogue</th>
-      <th>Estimated</th>
-      <th>UK</th>
-      <th>World</th>
+      <th onclick={() => sorter.toggle("value_estimated")}>Estimated</th>
+      <th onclick={() => sorter.toggle("value_cheapest_uk")}>UK</th>
+      <th onclick={() => sorter.toggle("value_cheapest_world")}>World</th>
     </tr>
   </thead>
   <tbody>
-    {#each releases as release}
+    {#each sorter.sorted as release (release.id)}
       <ValuedRow {release} />
     {/each}
   </tbody>
