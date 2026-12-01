@@ -18,3 +18,8 @@ build:
 regen-sqlx:
     cd crates/api && cargo sqlx prepare
     cd crates/assay && cargo sqlx prepare
+
+# Check the frontend looks OK
+check-frontend:
+    cd frontend && biome check
+    cd frontend && npm run check

@@ -5,4 +5,4 @@ import type { PageProps } from "./$types";
 let { data }: PageProps = $props();
 </script>
 
-<ValuedTable releases={data.releases} } />
+<ValuedTable releases={data.releases} />
