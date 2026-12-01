@@ -1,9 +1,7 @@
-use crate::helpers;
 use crate::types::{Artist, Medium, ReleaseType};
 use axum::Json;
 use axum::extract::{Path, State};
 use axum::http::StatusCode;
-use bigdecimal::BigDecimal;
 use serde::{Deserialize, Serialize};
 use sqlx::PgPool;
 
@@ -13,16 +11,14 @@ pub struct ValuedRecord {
     pub title: Option<String>,
     pub label_id: i32,
     pub label_name: Option<String>,
+    pub cat_no: Option<String>,
     pub artists: sqlx::types::Json<Vec<Artist>>,
     pub release_type: ReleaseType,
     pub medium: Medium,
     pub released: Option<i16>,
-    #[serde(serialize_with = "helpers::round_to_pence")]
-    pub value_estimated: Option<BigDecimal>,
-    #[serde(serialize_with = "helpers::round_to_pence")]
-    pub value_cheapest_uk: Option<BigDecimal>,
-    #[serde(serialize_with = "helpers::round_to_pence")]
-    pub value_cheapest_world: Option<BigDecimal>,
+    pub value_estimated: Option<f64>,
+    pub value_cheapest_uk: Option<f64>,
+    pub value_cheapest_world: Option<f64>,
     pub discogs_uri: Option<String>,
 }
 
@@ -47,9 +43,10 @@ pub async fn most_expensive(
             r.medium AS "medium!: Medium",
             r.release_type AS "release_type!: ReleaseType",
             r.released,
-            r.discogs_vgplus_value as value_estimated,
-            r.discogs_cheapest_uk as value_cheapest_uk,
-            r.discogs_cheapest_world as value_cheapest_world,
+            r.cat_no,
+            CAST(r.discogs_cheapest_uk AS FLOAT8) as value_cheapest_uk,
+            CAST(r.discogs_cheapest_world AS FLOAT8) as value_cheapest_world,
+            CAST(r.discogs_vgplus_value AS FLOAT8) as value_estimated,
             r.discogs_uri,
             jsonb_agg(
                 jsonb_build_object(

@@ -1,4 +1,5 @@
 <script lang="ts">
+import { formatCatNo, formatCurrency } from "#lib/format";
 let { release } = $props();
 </script>
 
@@ -20,8 +21,8 @@ let { release } = $props();
     <a href="/discog/label/{release.label_id}">{release.label_name}</a>
   </td>
   <td>{release.release_type}</td>
-  <td>{release.cat_no}</td>
-  <td>£{release.value_estimated}</td>
-  <td>£{release.value_cheapest_uk}</td>
-  <td>£{release.value_cheapest_world}</td>
+  <td class="px-3">{formatCatNo(release.cat_no)}</td>
+  <td class="text-right">{formatCurrency(release.value_estimated)}</td>
+  <td class="text-right">{formatCurrency(release.value_cheapest_uk)}</td>
+  <td class="text-right">{formatCurrency(release.value_cheapest_world)}</td>
 </tr>

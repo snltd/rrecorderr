@@ -3,9 +3,6 @@ let { data } = $props();
 
 const currentLetter = data.prefix;
 
-// console.log(data);
-console.log(data.items);
-
 const groups = $derived.by(() => {
   const map = new Map();
   for (const a of data.items) {

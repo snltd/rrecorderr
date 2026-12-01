@@ -1,6 +1,7 @@
 <script lang="ts">
 import type { Release } from "#lib/types";
-  let expanded = $state({});
+import { formatCatNo, formatCurrency } from "#lib/format";
+let expanded = $state({});
 
 let { release, page, currentId }: {
   release: Release;
@@ -50,17 +51,17 @@ let { release, page, currentId }: {
 {/if}
 </td>
 
-  <td class="px-4"><i>{release.title}</i></td>
-  <td class="px-4">
+  <td><i>{release.title}</i></td>
+  <td>
     {#if page === "artist"}
       <a href="/discog/label/{release.label_id}">{release.label_name}</a>
     {:else}
       {release.label_name}
     {/if}
   </td>
-  <td class="px-3">{release.medium.replace(" inch vinyl", "\"")}</td>
-  <td class="px-3">{release.release_type}</td>
-  <td class="px-3">{release.cat_no.replace(" ", "").toLowerCase()}</td>
-  <td class="px-3">{release.released}</td>
-  <td class="pl-4 text-right">£{release.value.toFixed(2)}</td>
+  <td>{release.medium.replace(" inch vinyl", "\"")}</td>
+  <td>{release.release_type}</td>
+  <td>{formatCatNo(release.cat_no)}</td>
+  <td>{release.released}</td>
+  <td class="pl-4 text-right">{formatCurrency(release.value)}</td>
 </tr>
