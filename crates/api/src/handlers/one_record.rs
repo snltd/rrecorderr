@@ -38,8 +38,8 @@ pub struct OneRecord {
 pub async fn one_record(
     State(pool): State<PgPool>,
     Path(artist_id): Path<i32>,
-) -> Result<Json<Vec<OneRecord>>, StatusCode> {
-    let discog = sqlx::query_as!(
+) -> Result<Json<OneRecord>, StatusCode> {
+    let record = sqlx::query_as!(
         OneRecord,
         r#"
         SELECT 
@@ -73,17 +73,15 @@ pub async fn one_record(
         JOIN label l ON l.id = r.label_id
         JOIN perf p ON p.rec_id = r.id
         JOIN artist a ON a.id = p.artist_id
-        WHERE r.id IN (
-            SELECT rec_id FROM perf WHERE artist_id = $1
-        )
+        WHERE r.id = $1
         GROUP BY r.id, r.title, l.name, l.id
-        ORDER BY r.released, r.cat_no COLLATE "und-x-icu"
         "#,
         artist_id
     )
-    .fetch_all(&pool)
+    .fetch_optional(&pool)
     .await
-    .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
+    .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?
+    .ok_or(StatusCode::NOT_FOUND)?;
 
-    Ok(Json(discog))
+    Ok(Json(record))
 }

@@ -1,4 +1,5 @@
 pub mod discography;
+pub mod front_page;
 pub mod initials;
 pub mod list_by_prefix;
 pub mod media_types;
