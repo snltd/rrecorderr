@@ -1,5 +1,6 @@
 <script lang="ts">
 import type { RecordWithArtists } from "#lib/bindings/RecordWithArtists.ts";
+import ArtistList from "#lib/ArtistList.svelte";
 import { formatCatNo, formatCurrency } from "#lib/format.ts";
 
 let expanded: Record<number, boolean> = $state({});
@@ -28,15 +29,7 @@ let {
 		{:else if expanded[release.id] ||
 			(release.artists.length === 3 && expanded[release.id] == null)}
 			<ul class="list-['/_'] list-outside pl-5 space-y-1">
-				{#each release.artists.filter((a) => a.name != "Various") as artist}
-					<li>
-						{#if artist.id !== currentId}
-							<a href="/discog/artist/{artist.id}">{artist.name}</a>
-						{:else}
-							{artist.name}
-						{/if}
-					</li>
-				{/each}
+				<ArtistList artists={release.artists} {currentId} />
 			</ul>
 			<div>
 				<button
@@ -59,7 +52,11 @@ let {
 		{/if}
 	</td>
 
-	<td><i>{release.title}</i></td>
+	<td>
+		<i>
+			<a href="/record/{release.id}">{release.title}</a>
+		</i>
+	</td>
 	<td>
 		{#if page === "artist"}
 			<a href="/discog/label/{release.label_id}">{release.label_name}</a>

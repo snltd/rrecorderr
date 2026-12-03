@@ -1,32 +1,5 @@
-// use bigdecimal::BigDecimal;
-// use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
-
-// #[derive(Debug, sqlx::FromRow, Serialize)]
-// pub struct Record {
-// pub id: i32,
-// pub artist_id: i32,
-// publartist_name: <String>,
-// pub title: Option<String>,
-// #[sqlx(rename = "type")]
-// pub rec_type: RecType,
-// pub format: RecFormat,
-// pub colour: Option<String>,
-// pub label_name: i32,
-// pub label_id: Option<String>,
-// pub cat_no: Option<String>,
-// pub released: Option<i16>,
-// pub ltd_no: Option<String>,
-// pub notes: Option<String>,
-// pub cost: Option<BigDecimal>,
-// pub created_at: DateTime<Utc>,
-// pub discogs_updated: DateTime<Utc>,
-// pub discogs_uri: Option<String>,
-// pub discogs_vgplus_value: Option<BigDecimal>,
-// pub discogs_cheapest_uk: Option<BigDecimal>,
-// pub discogs_cheapest_world: Option<BigDecimal>,
-// }
 
 #[derive(TS, Debug, Clone, sqlx::Type, Serialize, Deserialize, strum::EnumIter, strum::Display)]
 #[sqlx(type_name = "medium", rename_all = "lowercase")]
