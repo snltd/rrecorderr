@@ -1,10 +1,8 @@
 use crate::util::api::USER_AGENT;
 use crate::util::types::PossibleValues;
 use anyhow::bail;
-use bigdecimal::BigDecimal;
 use scraper::{Html, Selector};
 use std::env;
-use std::str::FromStr;
 
 pub fn cheapest_available(id: &str) -> anyhow::Result<Option<PossibleValues>> {
     let uk_url = uk_marketplace_url(id);
@@ -50,7 +48,7 @@ fn world_marketplace_url(id: &str) -> String {
 
 // Gets the cheapest price from the given HTML page
 // /html/body/div[1]/div[3]/div[3]/div/div[2]/div[2]/table/tbody/tr[1]/td[5]/div[1]
-fn _extract_price(html: &str, selector_str: &str) -> anyhow::Result<Option<BigDecimal>> {
+fn _extract_price(html: &str, selector_str: &str) -> anyhow::Result<Option<i32>> {
     tracing::debug!("parsing HTML");
     let document = Html::parse_document(html);
 
@@ -68,7 +66,7 @@ fn _extract_price(html: &str, selector_str: &str) -> anyhow::Result<Option<BigDe
     }
 }
 
-fn price_from_str(s: &str) -> Option<BigDecimal> {
+fn price_from_str(s: &str) -> Option<i32> {
     println!("EXTRACTING FROM {s}");
     let cleaned: String = s
         .chars()
@@ -76,11 +74,13 @@ fn price_from_str(s: &str) -> Option<BigDecimal> {
         .collect();
 
     let cleaned = cleaned.trim_matches('.');
-    println!("CLEANED IS {cleaned}");
-    BigDecimal::from_str(cleaned).ok()
+    cleaned
+        .parse::<f32>()
+        .ok()
+        .map(|p| (p * 100.0).round() as i32)
 }
 
-fn extract_price_uk(html: &str, id: &str) -> anyhow::Result<Option<BigDecimal>> {
+fn extract_price_uk(html: &str, id: &str) -> anyhow::Result<Option<i32>> {
     let document = Html::parse_document(html);
     let selector = Selector::parse(&format!(
         r#"tr.shortcut_navigable[data-release-id="{id}"] span.price"#
@@ -96,7 +96,7 @@ fn extract_price_uk(html: &str, id: &str) -> anyhow::Result<Option<BigDecimal>> 
         .and_then(price_from_str))
 }
 
-fn extract_price_world(html: &str, id: &str) -> anyhow::Result<Option<BigDecimal>> {
+fn extract_price_world(html: &str, id: &str) -> anyhow::Result<Option<i32>> {
     let document = Html::parse_document(html);
 
     let selector = Selector::parse(&format!(
@@ -114,12 +114,11 @@ fn extract_price_world(html: &str, id: &str) -> anyhow::Result<Option<BigDecimal
 mod test {
     use super::*;
     use snltest::load_fixture_gz;
-    use std::str::FromStr;
 
     #[test]
     fn test_extract_price_world() {
         assert_eq!(
-            BigDecimal::from_str("25.42").unwrap(),
+            2542,
             extract_price_world(&load_fixture_gz!("31853303-world.html.gz"), "31853303")
                 .unwrap()
                 .unwrap()
@@ -129,7 +128,7 @@ mod test {
     #[test]
     fn test_extract_price_uk() {
         assert_eq!(
-            BigDecimal::from_str("17.50").unwrap(),
+            1750,
             extract_price_uk(&load_fixture_gz!("31853303-uk.html.gz"), "31853303")
                 .unwrap()
                 .unwrap()
@@ -139,13 +138,7 @@ mod test {
     #[test]
     fn test_price_from_str() {
         assert_eq!(None, price_from_str("no price"));
-        assert_eq!(
-            BigDecimal::from_str("12.34").unwrap(),
-            price_from_str("£12.34").unwrap()
-        );
-        assert_eq!(
-            BigDecimal::from_str("9.99").unwrap(),
-            price_from_str(" about  £9.99 ").unwrap()
-        );
+        assert_eq!(1234, price_from_str("£12.34").unwrap());
+        assert_eq!(999, price_from_str(" about  £9.99 ").unwrap());
     }
 }

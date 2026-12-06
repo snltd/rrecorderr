@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "UPDATE rec SET discogs_updated = NOW() WHERE id = $1",
+  "query": "UPDATE rec SET d_updated = NOW() WHERE id = $1",
   "describe": {
     "columns": [],
     "parameters": {
@@ -10,5 +10,5 @@
     },
     "nullable": []
   },
-  "hash": "15b6e73d4e9414df4e0db7c6443b141bb8bb7fba4e186c45be8c0411ea846c06"
+  "hash": "3a36650677594cd3b7546c5e4fc440c0dd674c811e84e1241c994a1ef16fc7d1"
 }

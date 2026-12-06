@@ -10,18 +10,19 @@ use ts_rs::TS;
 #[ts(export)]
 pub struct RecordWithArtists {
     pub id: i32,
+    pub primary_artist_id: i32,
     pub title: Option<String>,
+    pub release_type: ReleaseType,
+    pub diameter_inches: Option<i16>,
     pub label_id: i32,
     pub label_name: Option<String>,
     #[ts(as = "Vec<Artist>")]
     pub artists: sqlx::types::Json<Vec<Artist>>,
-    pub release_type: ReleaseType,
     pub medium: Medium,
-    pub colour: Option<String>,
+    pub is_split: bool,
     pub cat_no: Option<String>,
     pub released: Option<i16>,
-    pub notes: Option<String>,
-    pub value: Option<f64>,
+    pub value: Option<i32>,
 }
 
 pub async fn artist(
@@ -33,16 +34,17 @@ pub async fn artist(
         r#"
         SELECT 
             r.id,
+            r.primary_artist_id,
             r.title,
+            r.diameter_inches,
             l.name as label_name,
             l.id as label_id,
             r.medium AS "medium!: Medium",
+            r.is_split,
             r.release_type AS "release_type!: ReleaseType",
-            r.colour,
             r.cat_no,
             r.released,
-            r.notes,
-            CAST(r.discogs_cheapest_uk AS FLOAT8) as value,
+            r.d_value_uk AS value,
             jsonb_agg(
                 jsonb_build_object(
                     'id', a.id,
@@ -77,16 +79,17 @@ pub async fn label(
         r#"
         SELECT 
             r.id,
+            r.primary_artist_id,
+            r.diameter_inches,
             l.name as label_name,
             l.id as label_id,
             r.title AS "title!",
             r.medium AS "medium!: Medium",
+            r.is_split,
             r.release_type AS "release_type!: ReleaseType",
-            r.colour,
             r.cat_no,
             r.released,
-            r.notes,
-            CAST(r.discogs_cheapest_uk AS FLOAT8) as value,
+            r.d_value_uk AS value,
             jsonb_agg(
                 jsonb_build_object(
                     'id', a.id,

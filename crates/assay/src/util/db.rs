@@ -10,7 +10,7 @@ pub async fn update_api_price(
         Some(PossibleValues::VgPlusValue(price)) => {
             tracing::info!("updating {id} with suggested price {:.2}", price);
             sqlx::query!(
-                "UPDATE rec SET discogs_vgplus_value = $1, discogs_updated = NOW() WHERE id = $2",
+                "UPDATE rec SET d_value_estimate = $1, d_updated= NOW() WHERE id = $2",
                 price,
                 id,
             )
@@ -36,7 +36,7 @@ pub async fn update_www_price(
                 tracing::info!("setting {id} VGPlusValue to {value:.2}",);
                 sqlx::query!(
                     "UPDATE rec
-                    SET discogs_vgplus_value = $1, discogs_updated = NOW()
+                    SET d_value_estimate = $1, d_updated = NOW()
                     WHERE id = $2",
                     value,
                     id
@@ -48,7 +48,7 @@ pub async fn update_www_price(
                 tracing::info!("setting {id} Cheapest UK Value to {value:.2}",);
                 sqlx::query!(
                     "UPDATE rec
-                    SET discogs_cheapest_uk = $1, discogs_updated = NOW()
+                    SET d_value_uk = $1, d_updated = NOW()
                     WHERE id = $2",
                     value,
                     id
@@ -60,7 +60,7 @@ pub async fn update_www_price(
                 tracing::info!("setting {id} Cheapest World Value to {value:.2}",);
                 sqlx::query!(
                     "UPDATE rec
-                    SET discogs_cheapest_world = $1, discogs_updated = NOW()
+                    SET d_value_other = $1, d_updated = NOW()
                     WHERE id = $2",
                     value,
                     id
@@ -77,7 +77,7 @@ pub async fn update_www_price(
 }
 
 pub async fn update_discogs_scraped(pool: &PgPool, id: i32) -> anyhow::Result<()> {
-    sqlx::query!("UPDATE rec SET discogs_updated = NOW() WHERE id = $1", id)
+    sqlx::query!("UPDATE rec SET d_updated = NOW() WHERE id = $1", id)
         .execute(pool)
         .await?;
 
@@ -92,7 +92,7 @@ pub async fn records_to_assay(
 
     let result = sqlx::query_as!(
         RecordToAssay,
-        "SELECT id, discogs_uri, title FROM rec ORDER BY discogs_updated LIMIT $1",
+        "SELECT id, d_uri, title FROM rec ORDER BY d_updated LIMIT $1",
         batch_size as i64
     )
     .fetch_all(pool)

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE rec SET d_value_estimate = $1, d_updated= NOW() WHERE id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int4",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "71e7980fff5aebf549200b6c7d947f2465b949bab2981b2a7b7246de321c3ed6"
+}

@@ -3,18 +3,4 @@ import type { Artist } from "./Artist";
 import type { Medium } from "./Medium";
 import type { ReleaseType } from "./ReleaseType";
 
-export type ValuedRecord = {
-	id: number;
-	title: string | null;
-	label_id: number;
-	label_name: string | null;
-	cat_no: string | null;
-	artists: Array<Artist>;
-	release_type: ReleaseType;
-	medium: Medium;
-	released: number | null;
-	value_estimated: number | null;
-	value_cheapest_uk: number | null;
-	value_cheapest_world: number | null;
-	discogs_uri: string | null;
-};
+export type ValuedRecord = { id: number, primary_artist_id: number, title: string | null, release_type: ReleaseType, diameter_inches: number | null, label_id: number, label_name: string | null, artists: Array<Artist>, medium: Medium, cat_no: string | null, released: number | null, d_value_estimate: number | null, d_value_uk: number | null, d_value_other: number | null, d_uri: string | null, };

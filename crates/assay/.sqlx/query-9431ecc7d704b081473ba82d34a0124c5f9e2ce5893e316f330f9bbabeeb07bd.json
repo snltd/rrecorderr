@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "SELECT id, discogs_uri, title FROM rec ORDER BY discogs_updated LIMIT $1",
+  "query": "SELECT id, d_uri, title FROM rec ORDER BY d_updated LIMIT $1",
   "describe": {
     "columns": [
       {
@@ -16,12 +16,12 @@
       },
       {
         "ordinal": 1,
-        "name": "discogs_uri",
+        "name": "d_uri",
         "type_info": "Text",
         "origin": {
           "Table": {
             "table": "rec",
-            "name": "discogs_uri"
+            "name": "d_uri"
           }
         }
       },
@@ -48,5 +48,5 @@
       true
     ]
   },
-  "hash": "4f899f9dcaca9bc7a3cf4395909831c5fcb78059b8716d4a69dcb5a20413dfc3"
+  "hash": "9431ecc7d704b081473ba82d34a0124c5f9e2ce5893e316f330f9bbabeeb07bd"
 }
