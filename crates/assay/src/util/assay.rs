@@ -14,7 +14,7 @@ pub async fn assay_list(pool: &PgPool, list_of_records: Vec<RecordToAssay>) -> a
 async fn assay_record(pool: &PgPool, record: RecordToAssay) -> anyhow::Result<()> {
     let title = record.title.unwrap_or("<untitled>".to_owned());
 
-    if let Some(discogs_uri) = &record.discogs_uri {
+    if let Some(discogs_uri) = &record.d_uri {
         tracing::info!("considering {title} [{}]", record.id);
 
         if let Some(id) = release_id(discogs_uri) {

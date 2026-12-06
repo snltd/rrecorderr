@@ -17,14 +17,14 @@ let { release }: { release: ValuedRecord } = $props();
 	</td>
 
 	<td>
-		<a href="https://discogs.com{release.discogs_uri}">{release.title}</a>
+		<a href="https://discogs.com{release.d_uri}">{release.title}</a>
 	</td>
 	<td>
 		<a href="/discog/label/{release.label_id}">{release.label_name}</a>
 	</td>
 	<td>{release.release_type}</td>
 	<td class="px-3">{formatCatNo(release.cat_no)}</td>
-	<td class="text-right">{formatCurrency(release.value_estimated)}</td>
-	<td class="text-right">{formatCurrency(release.value_cheapest_uk)}</td>
-	<td class="text-right">{formatCurrency(release.value_cheapest_world)}</td>
+	<td class="text-right">{formatCurrency(release.d_value_estimate)}</td>
+	<td class="text-right">{formatCurrency(release.d_value_uk)}</td>
+	<td class="text-right">{formatCurrency(release.d_value_other)}</td>
 </tr>

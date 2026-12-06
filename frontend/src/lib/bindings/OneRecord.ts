@@ -3,4 +3,6 @@ import type { Artist } from "./Artist";
 import type { Medium } from "./Medium";
 import type { ReleaseType } from "./ReleaseType";
 
-export type OneRecord = { id: number, title: string | null, label_id: number, label_name: string | null, artists: Array<Artist>, release_type: ReleaseType, medium: Medium, colour: string | null, cat_no: string | null, released: number | null, notes: string | null, cost: number | null, created_at: string, discogs_updated: string, discogs_uri: string | null, discogs_vgplus_value: number | null, discogs_cheapest_uk: number | null, discogs_cheapest_world: number | null, };
+
+export type OneRecord = { id: number, primary_artist_id: number, title: string | null, release_type: ReleaseType, medium: Medium, diameter_inches: number | null, label_id: number, label_name: string | null, artists: Array<Artist>, is_split: boolean, colour: string | null, cat_no: string | null, released: number | null, notes: string | null, cost: number | null, added: string, d_updated: string, d_uri: string | null, d_value_estimate: number | null, d_value_uk: number | null, d_value_other: number | null, };
+

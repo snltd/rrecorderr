@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "\n        SELECT \n            r.id,\n            r.title,\n            l.name as label_name,\n            l.id as label_id,\n            r.medium AS \"medium!: Medium\",\n            r.release_type AS \"release_type!: ReleaseType\",\n            r.colour,\n            r.cat_no,\n            r.released,\n            r.notes,\n            CAST(r.discogs_cheapest_uk AS FLOAT8) as value,\n            jsonb_agg(\n                jsonb_build_object(\n                    'id', a.id,\n                    'name', a.name\n                ) ORDER BY a.name\n            ) AS \"artists!: sqlx::types::Json<Vec<Artist>>\"\n        FROM rec r\n        JOIN label l ON l.id = r.label_id\n        JOIN perf p ON p.rec_id = r.id\n        JOIN artist a ON a.id = p.artist_id\n        WHERE r.id IN (\n            SELECT rec_id FROM perf WHERE artist_id = $1\n        )\n        GROUP BY r.id, r.title, l.name, l.id\n        ORDER BY r.released, r.cat_no COLLATE \"und-x-icu\"\n        ",
+  "query": "\n        SELECT \n            r.id,\n            r.primary_artist_id,\n            r.title,\n            r.diameter_inches,\n            l.name as label_name,\n            l.id as label_id,\n            r.medium AS \"medium!: Medium\",\n            r.is_split,\n            r.release_type AS \"release_type!: ReleaseType\",\n            r.cat_no,\n            r.released,\n            r.d_value_uk AS value,\n            jsonb_agg(\n                jsonb_build_object(\n                    'id', a.id,\n                    'name', a.name\n                ) ORDER BY a.name\n            ) AS \"artists!: sqlx::types::Json<Vec<Artist>>\"\n        FROM rec r\n        JOIN label l ON l.id = r.label_id\n        JOIN perf p ON p.rec_id = r.id\n        JOIN artist a ON a.id = p.artist_id\n        WHERE r.id IN (\n            SELECT rec_id FROM perf WHERE artist_id = $1\n        )\n        GROUP BY r.id, r.title, l.name, l.id\n        ORDER BY r.released, r.cat_no COLLATE \"und-x-icu\"\n        ",
   "describe": {
     "columns": [
       {
@@ -16,6 +16,17 @@
       },
       {
         "ordinal": 1,
+        "name": "primary_artist_id",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "rec",
+            "name": "primary_artist_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
         "name": "title",
         "type_info": "Text",
         "origin": {
@@ -26,7 +37,18 @@
         }
       },
       {
-        "ordinal": 2,
+        "ordinal": 3,
+        "name": "diameter_inches",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "rec",
+            "name": "diameter_inches"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
         "name": "label_name",
         "type_info": "Text",
         "origin": {
@@ -37,7 +59,7 @@
         }
       },
       {
-        "ordinal": 3,
+        "ordinal": 5,
         "name": "label_id",
         "type_info": "Int4",
         "origin": {
@@ -48,26 +70,18 @@
         }
       },
       {
-        "ordinal": 4,
+        "ordinal": 6,
         "name": "medium!: Medium",
         "type_info": {
           "Custom": {
             "name": "medium",
             "kind": {
               "Enum": [
-                "10 inch vinyl",
-                "12 inch vinyl",
-                "3 inch cd",
-                "5 inch vinyl",
-                "6 inch vinyl",
-                "7 inch vinyl",
-                "8 inch vinyl",
-                "9 inch vinyl",
-                "11 inch vinyl",
-                "cassette",
-                "cd",
+                "vinyl",
                 "flexidisc",
-                "DVD"
+                "cd",
+                "dvd",
+                "cassette"
               ]
             }
           }
@@ -80,20 +94,27 @@
         }
       },
       {
-        "ordinal": 5,
+        "ordinal": 7,
+        "name": "is_split",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "rec",
+            "name": "is_split"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
         "name": "release_type!: ReleaseType",
         "type_info": {
           "Custom": {
             "name": "release_type",
             "kind": {
               "Enum": [
-                "box set",
-                "lp",
-                "lp sampler",
-                "mini lp",
                 "single",
-                "split single",
-                "split lp"
+                "mini-lp",
+                "lp"
               ]
             }
           }
@@ -106,18 +127,7 @@
         }
       },
       {
-        "ordinal": 6,
-        "name": "colour",
-        "type_info": "Text",
-        "origin": {
-          "Table": {
-            "table": "rec",
-            "name": "colour"
-          }
-        }
-      },
-      {
-        "ordinal": 7,
+        "ordinal": 9,
         "name": "cat_no",
         "type_info": "Text",
         "origin": {
@@ -128,7 +138,7 @@
         }
       },
       {
-        "ordinal": 8,
+        "ordinal": 10,
         "name": "released",
         "type_info": "Int2",
         "origin": {
@@ -139,24 +149,18 @@
         }
       },
       {
-        "ordinal": 9,
-        "name": "notes",
-        "type_info": "Text",
+        "ordinal": 11,
+        "name": "value",
+        "type_info": "Int4",
         "origin": {
           "Table": {
             "table": "rec",
-            "name": "notes"
+            "name": "d_value_uk"
           }
         }
       },
       {
-        "ordinal": 10,
-        "name": "value",
-        "type_info": "Float8",
-        "origin": "Expression"
-      },
-      {
-        "ordinal": 11,
+        "ordinal": 12,
         "name": "artists!: sqlx::types::Json<Vec<Artist>>",
         "type_info": "Jsonb",
         "origin": "Expression"
@@ -169,18 +173,19 @@
     },
     "nullable": [
       false,
+      false,
+      true,
       true,
       false,
       false,
       false,
       false,
+      false,
       true,
       true,
       true,
-      true,
-      null,
       null
     ]
   },
-  "hash": "240ecfb7b703493fbab7a4094c14012137738d0575444d64937699ab01528369"
+  "hash": "c90d1a19e6851c33a24ffba496834d2fb1929fb050e108981ac32545b56512c0"
 }

@@ -10,7 +10,7 @@ export function formatCurrency(value: number | null): string {
 	if (value == null) {
 		return "--";
 	} else {
-		return "£" + value.toFixed(2);
+		return "£" + (value / 100).toFixed(2);
 	}
 }
 const MIN_VALID = Date.UTC(1900, 0, 1);

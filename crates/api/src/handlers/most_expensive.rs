@@ -10,19 +10,21 @@ use ts_rs::TS;
 #[ts(export)]
 pub struct ValuedRecord {
     pub id: i32,
+    pub primary_artist_id: i32,
     pub title: Option<String>,
+    pub release_type: ReleaseType,
+    pub diameter_inches: Option<i16>,
     pub label_id: i32,
     pub label_name: Option<String>,
-    pub cat_no: Option<String>,
     #[ts(as = "Vec<Artist>")]
     pub artists: sqlx::types::Json<Vec<Artist>>,
-    pub release_type: ReleaseType,
     pub medium: Medium,
+    pub cat_no: Option<String>,
     pub released: Option<i16>,
-    pub value_estimated: Option<f64>,
-    pub value_cheapest_uk: Option<f64>,
-    pub value_cheapest_world: Option<f64>,
-    pub discogs_uri: Option<String>,
+    pub d_value_estimate: Option<i32>,
+    pub d_value_uk: Option<i32>,
+    pub d_value_other: Option<i32>,
+    pub d_uri: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -40,17 +42,19 @@ pub async fn most_expensive(
         r#"
         SELECT 
             r.id,
+            r.primary_artist_id,
             r.title,
+            r.diameter_inches,
             l.name as label_name,
             l.id as label_id,
             r.medium AS "medium!: Medium",
             r.release_type AS "release_type!: ReleaseType",
-            r.released,
             r.cat_no,
-            CAST(r.discogs_cheapest_uk AS FLOAT8) as value_cheapest_uk,
-            CAST(r.discogs_cheapest_world AS FLOAT8) as value_cheapest_world,
-            CAST(r.discogs_vgplus_value AS FLOAT8) as value_estimated,
-            r.discogs_uri,
+            r.released,
+            r.d_value_estimate,
+            r.d_value_uk,
+            r.d_value_other,
+            r.d_uri,
             jsonb_agg(
                 jsonb_build_object(
                     'id', a.id,
@@ -63,7 +67,7 @@ pub async fn most_expensive(
         JOIN artist a ON a.id = p.artist_id
         WHERE medium = $1::medium
         GROUP BY r.id, r.title, l.name, l.id
-        ORDER BY r.discogs_cheapest_uk DESC
+        ORDER BY r.d_value_uk DESC
         LIMIT $2
         "#,
         &params.medium as _,

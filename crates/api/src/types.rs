@@ -5,85 +5,22 @@ use ts_rs::TS;
 #[sqlx(type_name = "medium", rename_all = "lowercase")]
 #[ts(export)]
 pub enum Medium {
-    #[serde(rename = "10 inch vinyl")]
-    #[sqlx(rename = "10 inch vinyl")]
-    #[strum(serialize = "10 inch vinyl")]
-    Vinyl10,
-    #[serde(rename = "12 inch vinyl")]
-    #[sqlx(rename = "12 inch vinyl")]
-    #[strum(serialize = "12 inch vinyl")]
-    Vinyl12,
-    #[serde(rename = "3 inch cd")]
-    #[sqlx(rename = "3 inch cd")]
-    #[strum(serialize = "3 inch cd")]
-    Vinyl3,
-    #[serde(rename = "5 inch vinyl")]
-    #[sqlx(rename = "5 inch vinyl")]
-    #[strum(serialize = "5 inch vinyl")]
-    Vinyl5,
-    #[serde(rename = "6 inch vinyl")]
-    #[sqlx(rename = "6 inch vinyl")]
-    #[strum(serialize = "6 inch vinyl")]
-    Vinyl6,
-    #[serde(rename = "7 inch vinyl")]
-    #[sqlx(rename = "7 inch vinyl")]
-    #[strum(serialize = "7 inch vinyl")]
-    Vinyl7,
-    #[serde(rename = "8 inch vinyl")]
-    #[sqlx(rename = "8 inch vinyl")]
-    #[strum(serialize = "8 inch vinyl")]
-    Vinyl8,
-    #[serde(rename = "9 inch vinyl")]
-    #[sqlx(rename = "9 inch vinyl")]
-    #[strum(serialize = "9 inch vinyl")]
-    Vinyl9,
-    #[serde(rename = "11 inch vinyl")]
-    #[sqlx(rename = "11 inch vinyl")]
-    #[strum(serialize = "11 inch vinyl")]
-    Vinyl11,
-    #[serde(rename = "cassette")]
-    #[sqlx(rename = "cassette")]
-    #[strum(serialize = "cassette")]
-    Cassette,
-    #[serde(rename = "cd")]
-    #[sqlx(rename = "cd")]
-    #[strum(serialize = "cd")]
-    Cd,
-    #[serde(rename = "flexidisc")]
-    #[sqlx(rename = "flexidisc")]
-    #[strum(serialize = "flexidisc")]
+    Vinyl,
     Flexidisc,
-    #[serde(rename = "DVD")]
-    #[sqlx(rename = "DVD")]
-    #[strum(serialize = "DVD")]
+    Cd,
     Dvd,
+    Cassette,
 }
 
 #[derive(TS, Debug, Clone, sqlx::Type, Serialize, Deserialize)]
 #[sqlx(type_name = "release_type", rename_all = "lowercase")]
 #[ts(export)]
 pub enum ReleaseType {
-    #[serde(rename = "box set")]
-    #[sqlx(rename = "box set")]
-    BoxSet,
-    #[serde(rename = "lp")]
-    #[sqlx(rename = "lp")]
-    Lp,
-    #[serde(rename = "lp sampler")]
-    #[sqlx(rename = "lp sampler")]
-    LpSampler,
-    #[serde(rename = "mini lp")]
-    #[sqlx(rename = "mini lp")]
-    LpMini,
-    #[serde(rename = "single")]
-    #[sqlx(rename = "single")]
     Single,
-    #[serde(rename = "split single")]
-    #[sqlx(rename = "split single")]
-    Split,
-    #[serde(rename = "split lp")]
-    #[sqlx(rename = "split lp")]
-    LpSplit,
+    Lp,
+    #[serde(rename = "mini-lp")]
+    #[sqlx(rename = "mini-lp")]
+    MiniLp,
 }
 
 #[derive(Debug, TS, Clone, sqlx::Type, Serialize, Deserialize)]

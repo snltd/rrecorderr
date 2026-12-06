@@ -10,26 +10,29 @@ use ts_rs::TS;
 #[ts(export)]
 pub struct OneRecord {
     pub id: i32,
+    pub primary_artist_id: i32,
     pub title: Option<String>,
+    pub release_type: ReleaseType,
+    pub medium: Medium,
+    pub diameter_inches: Option<i16>,
     pub label_id: i32,
     pub label_name: Option<String>,
     #[ts(as = "Vec<Artist>")]
     pub artists: sqlx::types::Json<Vec<Artist>>,
-    pub release_type: ReleaseType,
-    pub medium: Medium,
+    pub is_split: bool,
     pub colour: Option<String>,
     pub cat_no: Option<String>,
     pub released: Option<i16>,
     pub notes: Option<String>,
-    pub cost: Option<f64>,
+    pub cost: Option<i32>,
     #[ts(type = "string")] // Until ts-rs understands jiff 1.0
-    pub created_at: jiff::Timestamp,
+    pub added: jiff::Timestamp,
     #[ts(type = "string")]
-    pub discogs_updated: jiff::Timestamp,
-    pub discogs_uri: Option<String>,
-    pub discogs_vgplus_value: Option<f64>,
-    pub discogs_cheapest_uk: Option<f64>,
-    pub discogs_cheapest_world: Option<f64>,
+    pub d_updated: jiff::Timestamp,
+    pub d_uri: Option<String>,
+    pub d_value_estimate: Option<i32>,
+    pub d_value_uk: Option<i32>,
+    pub d_value_other: Option<i32>,
 }
 
 pub async fn one_record(
@@ -41,22 +44,25 @@ pub async fn one_record(
         r#"
         SELECT 
             r.id,
+            r.primary_artist_id,
             r.title,
+            r.diameter_inches,
             l.name as label_name,
             l.id as label_id,
             r.medium AS "medium!: Medium",
+            r.is_split,
             r.release_type AS "release_type!: ReleaseType",
             r.colour,
             r.cat_no,
             r.released,
             r.notes,
-            r.created_at AS "created_at: jiff_sqlx::Timestamp",
-            r.discogs_updated AS "discogs_updated: jiff_sqlx::Timestamp",
-            r.discogs_uri,
-            CAST(r.cost AS FLOAT8) as cost,
-            CAST(r.discogs_vgplus_value AS FLOAT8) as discogs_vgplus_value,
-            CAST(r.discogs_cheapest_uk AS FLOAT8) as discogs_cheapest_uk,
-            CAST(r.discogs_cheapest_world AS FLOAT8) as discogs_cheapest_world,
+            r.added AS "added: jiff_sqlx::Timestamp",
+            r.cost,
+            r.d_uri,
+            r.d_updated AS "d_updated: jiff_sqlx::Timestamp",
+            r.d_value_estimate, 
+            r.d_value_uk, 
+            r.d_value_other, 
             jsonb_agg(
                 jsonb_build_object(
                     'id', a.id,

@@ -1,9 +1,7 @@
 use crate::util::types::PossibleValues;
 use anyhow::{Context, bail};
-use bigdecimal::BigDecimal;
 use serde_json::Value;
 use std::env;
-use std::str::FromStr;
 
 pub const USER_AGENT: &str = "Assay/1.0 +https://tech.id264.net";
 
@@ -26,9 +24,8 @@ pub fn marketplace_suggestion(uri: String) -> anyhow::Result<Option<PossibleValu
     if let Some(value) = json.get(&condition).and_then(|u| u.get("value")) {
         match value {
             Value::Number(n) => {
-                let bd_value =
-                    BigDecimal::from_str(&n.to_string()).context(format!("could not parse {n}"))?;
-                tracing::debug!("marketplace suggestion: {bd_value:.2}");
+                let bd_value = (n.as_f64().context("cannot get estivated value")? * 100.0) as i32;
+                tracing::debug!("marketplace suggestion: {bd_value}");
                 Ok(Some(PossibleValues::VgPlusValue(bd_value)))
             }
             _ => {
