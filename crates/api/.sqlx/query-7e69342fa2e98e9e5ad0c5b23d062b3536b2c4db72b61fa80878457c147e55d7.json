@@ -1,0 +1,191 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT \n            r.id,\n            r.primary_artist_id,\n            r.diameter_inches,\n            l.name as label_name,\n            l.id as label_id,\n            r.title AS \"title!\",\n            r.medium AS \"medium!: Medium\",\n            r.is_split,\n            r.release_type AS \"release_type!: ReleaseType\",\n            r.cat_no,\n            r.released,\n            r.d_value_uk AS value,\n            jsonb_agg(\n                jsonb_build_object(\n                    'id', a.id,\n                    'name', a.name\n                ) ORDER BY a.name\n            ) AS \"artists!: sqlx::types::Json<Vec<Artist>>\"\n        FROM rec r\n        JOIN perf p ON p.rec_id = r.id\n        JOIN label l ON l.id = r.label_id\n        JOIN artist a ON a.id = p.artist_id\n        WHERE r.label_id = $1\n        GROUP BY r.id, r.title, r.medium, l.name, l.id\n        ORDER BY r.released, r.cat_no COLLATE \"und-x-icu\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "rec",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "primary_artist_id",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "rec",
+            "name": "primary_artist_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "diameter_inches",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "rec",
+            "name": "diameter_inches"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "label_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "label",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "label_id",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "label",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "title!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rec",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "medium!: Medium",
+        "type_info": {
+          "Custom": {
+            "name": "medium",
+            "kind": {
+              "Enum": [
+                "vinyl",
+                "flexidisc",
+                "cd",
+                "dvd",
+                "cassette"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "rec",
+            "name": "medium"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "is_split",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "rec",
+            "name": "is_split"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "release_type!: ReleaseType",
+        "type_info": {
+          "Custom": {
+            "name": "release_type",
+            "kind": {
+              "Enum": [
+                "single",
+                "mini-lp",
+                "lp"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "rec",
+            "name": "release_type"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "cat_no",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rec",
+            "name": "cat_no"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "released",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "rec",
+            "name": "released"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "value",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "rec",
+            "name": "d_value_uk"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "artists!: sqlx::types::Json<Vec<Artist>>",
+        "type_info": "Jsonb",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      null
+    ]
+  },
+  "hash": "7e69342fa2e98e9e5ad0c5b23d062b3536b2c4db72b61fa80878457c147e55d7"
+}
