@@ -13,6 +13,21 @@ let {
 	page: "artist" | "label";
 	currentId: number;
 } = $props();
+
+const primary = $derived(
+	release.artists.find((a) => a.id === release.primary_artist_id),
+);
+const primaryArtistName = $derived(primary?.name ?? "Unknown artist");
+const artistList = $derived(
+	primary
+		? [primary, ...release.artists.filter((a) => a !== primary)]
+		: release.artists,
+);
+const medium = $derived(
+	release.diameter_inches
+		? `${release.diameter_inches}" ${release.medium.toLowerCase()}`
+		: release.medium.toLowerCase(),
+);
 </script>
 
 <tr>
@@ -28,7 +43,9 @@ let {
 		{:else if expanded[release.id] ||
 			(release.artists.length === 3 && expanded[release.id] == null)}
 			<ul class="list-['/_'] list-outside pl-5 space-y-1">
-				{#each release.artists.filter((a) => a.name != "Various") as artist}
+				{#each artistList
+					.sort((a, _) => a.id - release.primary_artist_id)
+					.filter((a) => a.name != "Various") as artist}
 					<li>
 						{#if artist.id !== currentId}
 							<a href="/discog/artist/{artist.id}">{artist.name}</a>
@@ -48,7 +65,7 @@ let {
 				</button>
 			</div>
 		{:else}
-			Various
+			{primaryArtistName}
 			<button
 				type="button"
 				class="cursor-pointer"
@@ -67,8 +84,8 @@ let {
 			{release.label_name}
 		{/if}
 	</td>
-	<td>{release.medium.replace(" inch vinyl", '"')}</td>
-	<td>{release.release_type}</td>
+	<td>{medium}</td>
+	<td>{release.release_type.toLowerCase()}</td>
 	<td>{formatCatNo(release.cat_no)}</td>
 	<td>{release.released}</td>
 	<td class="pl-4 text-right">{formatCurrency(release.value)}</td>
