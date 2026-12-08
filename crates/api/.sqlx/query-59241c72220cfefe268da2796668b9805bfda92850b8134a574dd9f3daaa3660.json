@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n            max(d_updated) AS \"d_updated: jiff_sqlx::Timestamp\"\n            FROM rec",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "d_updated: jiff_sqlx::Timestamp",
+        "type_info": "Timestamptz",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "59241c72220cfefe268da2796668b9805bfda92850b8134a574dd9f3daaa3660"
+}

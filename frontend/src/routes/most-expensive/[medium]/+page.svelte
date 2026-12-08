@@ -1,6 +1,6 @@
 <script lang="ts">
-import ValuedTable from "#lib/ValuedTable.svelte";
 import type { PageProps } from "./$types";
+import ValuedTable from "./ValuedTable.svelte";
 
 let { data }: PageProps = $props();
 </script>

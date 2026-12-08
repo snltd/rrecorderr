@@ -1,5 +1,5 @@
 <script lang="ts">
-import DiscogTable from "#lib/DiscogTable.svelte";
+import DiscogTable from "#lib/components/DiscogTable.svelte";
 import type { PageProps } from "./$types";
 
 let { data, params }: PageProps = $props();

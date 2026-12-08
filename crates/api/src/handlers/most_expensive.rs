@@ -1,6 +1,6 @@
 use crate::types::{Artist, Medium, ReleaseType};
 use axum::Json;
-use axum::extract::{Path, State};
+use axum::extract::{Path, Query, State};
 use axum::http::StatusCode;
 use serde::{Deserialize, Serialize};
 use sqlx::PgPool;
@@ -27,16 +27,22 @@ pub struct ValuedRecord {
     pub d_uri: Option<String>,
 }
 
-#[derive(Deserialize)]
-pub struct Params {
-    pub medium: Medium,
-    pub limit: i64,
+const DEFAULT_LIMIT: i64 = 10;
+const MAX_LIMIT: i64 = 100;
+
+#[derive(Debug, Deserialize)]
+pub struct MostExpensiveParams {
+    diameter: Option<i32>,
+    limit: Option<i64>,
 }
 
 pub async fn most_expensive(
     State(pool): State<PgPool>,
-    Path(params): Path<Params>,
+    Path(medium): Path<Medium>,
+    Query(params): Query<MostExpensiveParams>,
 ) -> Result<Json<Vec<ValuedRecord>>, StatusCode> {
+    let limit = params.limit.unwrap_or(DEFAULT_LIMIT).clamp(1, MAX_LIMIT);
+
     let discog = sqlx::query_as!(
         ValuedRecord,
         r#"
@@ -66,12 +72,15 @@ pub async fn most_expensive(
         JOIN perf p ON p.rec_id = r.id
         JOIN artist a ON a.id = p.artist_id
         WHERE medium = $1::medium
+        AND r.d_value_uk IS NOT NULL
+        AND ($2::int IS NULL OR diameter_inches = $2)
         GROUP BY r.id, r.title, l.name, l.id
         ORDER BY r.d_value_uk DESC
-        LIMIT $2
+        LIMIT $3
         "#,
-        &params.medium as _,
-        params.limit,
+        medium as _,
+        params.diameter,
+        limit,
     )
     .fetch_all(&pool)
     .await

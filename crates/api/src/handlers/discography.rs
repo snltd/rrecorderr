@@ -19,6 +19,7 @@ pub struct RecordWithArtists {
     #[ts(as = "Vec<Artist>")]
     pub artists: sqlx::types::Json<Vec<Artist>>,
     pub medium: Medium,
+    pub colour: Option<String>,
     pub is_split: bool,
     pub cat_no: Option<String>,
     pub released: Option<i16>,
@@ -42,6 +43,7 @@ pub async fn artist(
             r.medium AS "medium!: Medium",
             r.is_split,
             r.release_type AS "release_type!: ReleaseType",
+            r.colour,
             r.cat_no,
             r.released,
             r.d_value_uk AS value,
@@ -88,6 +90,7 @@ pub async fn label(
             r.is_split,
             r.release_type AS "release_type!: ReleaseType",
             r.cat_no,
+            r.colour,
             r.released,
             r.d_value_uk AS value,
             jsonb_agg(

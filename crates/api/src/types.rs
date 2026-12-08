@@ -3,17 +3,23 @@ use ts_rs::TS;
 
 #[derive(TS, Debug, Clone, sqlx::Type, Serialize, Deserialize, strum::EnumIter, strum::Display)]
 #[sqlx(type_name = "medium", rename_all = "lowercase")]
+#[serde(rename_all = "lowercase")]
 #[ts(export)]
 pub enum Medium {
     Vinyl,
     Flexidisc,
+    #[serde(rename = "CD")]
+    #[strum(to_string = "CD")]
     Cd,
+    #[serde(rename = "DVD")]
+    #[strum(to_string = "DVD")]
     Dvd,
     Cassette,
 }
 
-#[derive(TS, Debug, Clone, sqlx::Type, Serialize, Deserialize)]
+#[derive(TS, Debug, Clone, sqlx::Type, Serialize, Deserialize, strum::EnumIter, strum::Display)]
 #[sqlx(type_name = "release_type", rename_all = "lowercase")]
+#[serde(rename_all = "lowercase")]
 #[ts(export)]
 pub enum ReleaseType {
     Single,

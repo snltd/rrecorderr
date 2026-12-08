@@ -3,18 +3,4 @@ import type { Artist } from "./Artist";
 import type { Medium } from "./Medium";
 import type { ReleaseType } from "./ReleaseType";
 
-export type RecordWithArtists = {
-	id: number;
-	primary_artist_id: number;
-	title: string | null;
-	release_type: ReleaseType;
-	diameter_inches: number | null;
-	label_id: number;
-	label_name: string | null;
-	artists: Array<Artist>;
-	medium: Medium;
-	is_split: boolean;
-	cat_no: string | null;
-	released: number | null;
-	value: number | null;
-};
+export type RecordWithArtists = { id: number, primary_artist_id: number, title: string | null, release_type: ReleaseType, diameter_inches: number | null, label_id: number, label_name: string | null, artists: Array<Artist>, medium: Medium, colour: string | null, is_split: boolean, cat_no: string | null, released: number | null, value: number | null, };

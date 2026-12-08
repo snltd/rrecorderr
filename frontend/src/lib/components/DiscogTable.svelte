@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { RecordWithArtists } from "#lib/bindings/RecordWithArtists.ts";
-import DiscogRow from "#lib/DiscogRow.svelte";
 import { Sorter } from "#lib/sorter.svelte.ts";
+import DiscogRow from "./DiscogRow.svelte";
 
 let {
 	releases,

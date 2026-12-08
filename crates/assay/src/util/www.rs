@@ -67,7 +67,6 @@ fn _extract_price(html: &str, selector_str: &str) -> anyhow::Result<Option<i32>>
 }
 
 fn price_from_str(s: &str) -> Option<i32> {
-    println!("EXTRACTING FROM {s}");
     let cleaned: String = s
         .chars()
         .filter(|c| c.is_ascii_digit() || *c == '.')
@@ -86,8 +85,6 @@ fn extract_price_uk(html: &str, id: &str) -> anyhow::Result<Option<i32>> {
         r#"tr.shortcut_navigable[data-release-id="{id}"] span.price"#
     ))
     .map_err(|e| anyhow::anyhow!("bad selector: {e}"))?;
-
-    dbg!(document.select(&selector).next());
 
     Ok(document
         .select(&selector)

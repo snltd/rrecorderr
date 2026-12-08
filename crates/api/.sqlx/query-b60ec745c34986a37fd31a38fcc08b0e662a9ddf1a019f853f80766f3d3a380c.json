@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "\n        SELECT \n            r.id,\n            r.primary_artist_id,\n            r.title,\n            r.diameter_inches,\n            l.name as label_name,\n            l.id as label_id,\n            r.medium AS \"medium!: Medium\",\n            r.release_type AS \"release_type!: ReleaseType\",\n            r.cat_no,\n            r.released,\n            r.d_value_estimate,\n            r.d_value_uk,\n            r.d_value_other,\n            r.d_uri,\n            jsonb_agg(\n                jsonb_build_object(\n                    'id', a.id,\n                    'name', a.name\n                ) ORDER BY a.name\n            ) AS \"artists!: sqlx::types::Json<Vec<Artist>>\"\n        FROM rec r\n        JOIN label l ON l.id = r.label_id\n        JOIN perf p ON p.rec_id = r.id\n        JOIN artist a ON a.id = p.artist_id\n        WHERE medium = $1::medium\n        GROUP BY r.id, r.title, l.name, l.id\n        ORDER BY r.d_value_uk DESC\n        LIMIT $2\n        ",
+  "query": "\n        SELECT \n            r.id,\n            r.primary_artist_id,\n            r.title,\n            r.diameter_inches,\n            l.name as label_name,\n            l.id as label_id,\n            r.medium AS \"medium!: Medium\",\n            r.release_type AS \"release_type!: ReleaseType\",\n            r.cat_no,\n            r.released,\n            r.d_value_estimate,\n            r.d_value_uk,\n            r.d_value_other,\n            r.d_uri,\n            jsonb_agg(\n                jsonb_build_object(\n                    'id', a.id,\n                    'name', a.name\n                ) ORDER BY a.name\n            ) AS \"artists!: sqlx::types::Json<Vec<Artist>>\"\n        FROM rec r\n        JOIN label l ON l.id = r.label_id\n        JOIN perf p ON p.rec_id = r.id\n        JOIN artist a ON a.id = p.artist_id\n        WHERE medium = $1::medium\n        AND ($2::int IS NULL OR diameter_inches = $2)\n        GROUP BY r.id, r.title, l.name, l.id\n        ORDER BY r.d_value_uk DESC\n        LIMIT $3\n        ",
   "describe": {
     "columns": [
       {
@@ -204,6 +204,7 @@
             }
           }
         },
+        "Int4",
         "Int8"
       ]
     },
@@ -225,5 +226,5 @@
       null
     ]
   },
-  "hash": "b3012d1b0e248cf427639a8a93ae7d65d85a610a4a84d41b0714e3fb37acab08"
+  "hash": "b60ec745c34986a37fd31a38fcc08b0e662a9ddf1a019f853f80766f3d3a380c"
 }
