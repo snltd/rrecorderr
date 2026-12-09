@@ -29,12 +29,31 @@ pub fn cheapest_available(id: &str) -> anyhow::Result<Option<PossibleValues>> {
 
 fn raw_page(url: &str) -> anyhow::Result<String> {
     let discogs_token = env::var("DISCOGS_TOKEN").expect("no DISCOGS_TOKEN");
-    let body = ureq::get(url)
+
+    let mut response = ureq::get(url)
         .header("Authorization", format!("Discogs token={discogs_token}"))
-        .header("user_agent", USER_AGENT)
-        .call()?
-        .body_mut()
-        .read_to_string()?;
+        .header("User-Agent", USER_AGENT)
+        .call()
+        .map_err(|e| {
+            tracing::error!(error = ?e, "Discogs request failed");
+            e
+        })?;
+
+    for name in [
+        "X-Discogs-Ratelimit",
+        "X-Discogs-Ratelimit-Used",
+        "X-Discogs-Ratelimit-Remaining",
+        "Retry-After",
+        "Server",
+    ] {
+        tracing::debug!(
+            header = name,
+            value = ?response.headers().get(name),
+            "Discogs response header"
+        );
+    }
+
+    let body = response.body_mut().read_to_string()?;
     Ok(body)
 }
 
