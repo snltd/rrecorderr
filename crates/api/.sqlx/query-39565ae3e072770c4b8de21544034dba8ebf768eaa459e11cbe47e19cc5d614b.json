@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "\n        SELECT \n            r.id,\n            r.primary_artist_id,\n            r.diameter_inches,\n            l.name as label_name,\n            l.id as label_id,\n            r.title AS \"title!\",\n            r.medium AS \"medium!: Medium\",\n            r.is_split,\n            r.release_type AS \"release_type!: ReleaseType\",\n            r.cat_no,\n            r.released,\n            r.d_value_uk AS value,\n            jsonb_agg(\n                jsonb_build_object(\n                    'id', a.id,\n                    'name', a.name\n                ) ORDER BY a.name\n            ) AS \"artists!: sqlx::types::Json<Vec<Artist>>\"\n        FROM rec r\n        JOIN perf p ON p.rec_id = r.id\n        JOIN label l ON l.id = r.label_id\n        JOIN artist a ON a.id = p.artist_id\n        WHERE r.label_id = $1\n        GROUP BY r.id, r.title, r.medium, l.name, l.id\n        ORDER BY r.released, r.cat_no COLLATE \"und-x-icu\"\n        ",
+  "query": "\n        SELECT \n            r.id,\n            r.primary_artist_id,\n            r.diameter_inches,\n            l.name as label_name,\n            l.id as label_id,\n            r.title AS \"title!\",\n            r.medium AS \"medium!: Medium\",\n            r.is_split,\n            r.release_type AS \"release_type!: ReleaseType\",\n            r.cat_no,\n            r.colour,\n            r.released,\n            r.d_value_uk AS value,\n            jsonb_agg(\n                jsonb_build_object(\n                    'id', a.id,\n                    'name', a.name\n                ) ORDER BY a.name\n            ) AS \"artists!: sqlx::types::Json<Vec<Artist>>\"\n        FROM rec r\n        JOIN perf p ON p.rec_id = r.id\n        JOIN label l ON l.id = r.label_id\n        JOIN artist a ON a.id = p.artist_id\n        WHERE r.label_id = $1\n        GROUP BY r.id, r.title, r.medium, l.name, l.id\n        ORDER BY r.released, r.cat_no COLLATE \"und-x-icu\"\n        ",
   "describe": {
     "columns": [
       {
@@ -139,6 +139,17 @@
       },
       {
         "ordinal": 10,
+        "name": "colour",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rec",
+            "name": "colour"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
         "name": "released",
         "type_info": "Int2",
         "origin": {
@@ -149,7 +160,7 @@
         }
       },
       {
-        "ordinal": 11,
+        "ordinal": 12,
         "name": "value",
         "type_info": "Int4",
         "origin": {
@@ -160,7 +171,7 @@
         }
       },
       {
-        "ordinal": 12,
+        "ordinal": 13,
         "name": "artists!: sqlx::types::Json<Vec<Artist>>",
         "type_info": "Jsonb",
         "origin": "Expression"
@@ -184,8 +195,9 @@
       true,
       true,
       true,
+      true,
       null
     ]
   },
-  "hash": "7e69342fa2e98e9e5ad0c5b23d062b3536b2c4db72b61fa80878457c147e55d7"
+  "hash": "39565ae3e072770c4b8de21544034dba8ebf768eaa459e11cbe47e19cc5d614b"
 }

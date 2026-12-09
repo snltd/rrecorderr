@@ -1,0 +1,58 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT DISTINCT \n            diameter_inches, \n            medium AS \"medium!: Medium\",\n            COUNT(1) OVER (PARTITION BY diameter_inches, medium) as count\n        FROM rec\n        ORDER BY count DESC\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "diameter_inches",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "rec",
+            "name": "diameter_inches"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "medium!: Medium",
+        "type_info": {
+          "Custom": {
+            "name": "medium",
+            "kind": {
+              "Enum": [
+                "vinyl",
+                "flexidisc",
+                "cd",
+                "dvd",
+                "cassette"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "rec",
+            "name": "medium"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "count",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      true,
+      false,
+      null
+    ]
+  },
+  "hash": "e71e0aed2a9268e304e78139d0679964b7f525b0dcc71fb6db7efefddd4f27d7"
+}

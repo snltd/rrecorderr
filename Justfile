@@ -23,3 +23,7 @@ regen-sqlx:
 check-frontend:
     cd frontend && biome check
     cd frontend && npm run check
+ 
+# Run biome fixes on the frontend
+fix-frontend:
+    cd frontend && biome check --fix

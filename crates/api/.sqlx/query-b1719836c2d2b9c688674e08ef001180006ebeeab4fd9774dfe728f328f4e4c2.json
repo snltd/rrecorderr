@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT max(added) AS \"added: jiff_sqlx::Timestamp\"\n            FROM rec\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "added: jiff_sqlx::Timestamp",
+        "type_info": "Timestamptz",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "b1719836c2d2b9c688674e08ef001180006ebeeab4fd9774dfe728f328f4e4c2"
+}

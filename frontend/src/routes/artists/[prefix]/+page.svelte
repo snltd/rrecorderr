@@ -1,7 +1,7 @@
 <script lang="ts">
-import BigList from "#lib/BigList.svelte";
+import ArtistsOrLabels from "#lib/components/ArtistsOrLabels.svelte";
 
 let { data } = $props();
 </script>
 
-<BigList {data} />
+<ArtistsOrLabels {data} />

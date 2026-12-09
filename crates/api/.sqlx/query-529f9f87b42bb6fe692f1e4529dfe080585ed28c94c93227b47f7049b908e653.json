@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "\n        SELECT \n            r.id,\n            r.primary_artist_id,\n            r.title,\n            r.diameter_inches,\n            l.name as label_name,\n            l.id as label_id,\n            r.medium AS \"medium!: Medium\",\n            r.is_split,\n            r.release_type AS \"release_type!: ReleaseType\",\n            r.colour,\n            r.cat_no,\n            r.released,\n            r.notes,\n            r.added AS \"added: jiff_sqlx::Timestamp\",\n            r.cost,\n            r.d_uri,\n            r.d_updated AS \"d_updated: jiff_sqlx::Timestamp\",\n            r.d_value_estimate, \n            r.d_value_uk, \n            r.d_value_other, \n            jsonb_agg(\n                jsonb_build_object(\n                    'id', a.id,\n                    'name', a.name\n                ) ORDER BY a.name\n            ) AS \"artists!: sqlx::types::Json<Vec<Artist>>\"\n        FROM rec r\n        JOIN label l ON l.id = r.label_id\n        JOIN perf p ON p.rec_id = r.id\n        JOIN artist a ON a.id = p.artist_id\n        WHERE r.id IN (\n            SELECT rec_id FROM perf WHERE artist_id = $1\n        )\n        GROUP BY r.id, r.title, l.name, l.id\n        ORDER BY r.released, r.cat_no COLLATE \"und-x-icu\"\n        ",
+  "query": "\n        SELECT \n            r.id,\n            r.primary_artist_id,\n            r.title,\n            r.diameter_inches,\n            l.name as label_name,\n            l.id as label_id,\n            r.medium AS \"medium!: Medium\",\n            r.is_split,\n            r.release_type AS \"release_type!: ReleaseType\",\n            r.colour,\n            r.cat_no,\n            r.released,\n            r.notes,\n            r.added AS \"added: jiff_sqlx::Timestamp\",\n            r.cost,\n            r.d_uri,\n            r.d_updated AS \"d_updated: jiff_sqlx::Timestamp\",\n            r.d_value_estimate, \n            r.d_value_uk, \n            r.d_value_other, \n            jsonb_agg(\n                jsonb_build_object(\n                    'id', a.id,\n                    'name', a.name\n                ) ORDER BY a.name\n            ) AS \"artists!: sqlx::types::Json<Vec<Artist>>\"\n        FROM rec r\n        JOIN label l ON l.id = r.label_id\n        JOIN perf p ON p.rec_id = r.id\n        JOIN artist a ON a.id = p.artist_id\n        WHERE r.id = $1\n        GROUP BY r.id, r.title, l.name, l.id\n        ",
   "describe": {
     "columns": [
       {
@@ -283,5 +283,5 @@
       null
     ]
   },
-  "hash": "02414c61c93df0ca45d21a0ebff90d4c771d65458652930a4ea9d1f9fbe1554d"
+  "hash": "529f9f87b42bb6fe692f1e4529dfe080585ed28c94c93227b47f7049b908e653"
 }

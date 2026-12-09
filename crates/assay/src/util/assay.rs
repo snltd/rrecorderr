@@ -19,16 +19,17 @@ async fn assay_record(pool: &PgPool, record: RecordToAssay) -> anyhow::Result<()
 
         if let Some(id) = release_id(discogs_uri) {
             let api_uri = format!("https://api.discogs.com/marketplace/price_suggestions/{id}");
+            tracing::debug!("api_uri: {api_uri}");
             let suggested_price = api::marketplace_suggestion(api_uri)?;
             db::update_api_price(pool, record.id, suggested_price).await?;
             let cheapest_price = www::cheapest_available(&id)?;
             db::update_www_price(pool, record.id, cheapest_price).await?;
             db::update_discogs_scraped(pool, record.id).await?;
         } else {
-            tracing::warn!("Could not get discogs ID for '{title}'");
+            tracing::warn!("Could not get discogs ID for ID {} ['{title}']", record.id);
         }
     } else {
-        tracing::warn!("No discogs_uri for {title} [{}]", record.id);
+        tracing::warn!("No discogs_uri for ID {} ['{title}']", record.id);
     }
 
     Ok(())
