@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "\n        SELECT \n            r.id,\n            r.primary_artist_id,\n            r.title,\n            r.diameter_inches,\n            l.name as label_name,\n            l.id as label_id,\n            r.medium AS \"medium!: Medium\",\n            r.is_split,\n            r.release_type AS \"release_type!: ReleaseType\",\n            r.cat_no,\n            r.released,\n            r.d_value_uk AS value,\n            jsonb_agg(\n                jsonb_build_object(\n                    'id', a.id,\n                    'name', a.name\n                ) ORDER BY a.name\n            ) AS \"artists!: sqlx::types::Json<Vec<Artist>>\"\n        FROM rec r\n        JOIN label l ON l.id = r.label_id\n        JOIN perf p ON p.rec_id = r.id\n        JOIN artist a ON a.id = p.artist_id\n        WHERE r.id IN (\n            SELECT rec_id FROM perf WHERE artist_id = $1\n        )\n        GROUP BY r.id, r.title, l.name, l.id\n        ORDER BY r.released, r.cat_no COLLATE \"und-x-icu\"\n        ",
+  "query": "\n        SELECT \n            r.id,\n            r.primary_artist_id,\n            r.title,\n            r.diameter_inches,\n            l.name as label_name,\n            l.id as label_id,\n            r.medium AS \"medium!: Medium\",\n            r.release_type AS \"release_type!: ReleaseType\",\n            r.cat_no,\n            r.released,\n            r.d_value_estimate,\n            r.d_value_uk,\n            r.d_value_other,\n            r.d_uri,\n            jsonb_agg(\n                jsonb_build_object(\n                    'id', a.id,\n                    'name', a.name\n                ) ORDER BY a.name\n            ) AS \"artists!: sqlx::types::Json<Vec<Artist>>\"\n        FROM rec r\n        JOIN label l ON l.id = r.label_id\n        JOIN perf p ON p.rec_id = r.id\n        JOIN artist a ON a.id = p.artist_id\n        WHERE medium = $1::medium\n        AND r.d_value_uk IS NOT NULL\n        AND ($2::int IS NULL OR diameter_inches = $2)\n        GROUP BY r.id, r.title, l.name, l.id\n        ORDER BY r.d_value_uk DESC\n        LIMIT $3\n        ",
   "describe": {
     "columns": [
       {
@@ -95,17 +95,6 @@
       },
       {
         "ordinal": 7,
-        "name": "is_split",
-        "type_info": "Bool",
-        "origin": {
-          "Table": {
-            "table": "rec",
-            "name": "is_split"
-          }
-        }
-      },
-      {
-        "ordinal": 8,
         "name": "release_type!: ReleaseType",
         "type_info": {
           "Custom": {
@@ -127,7 +116,7 @@
         }
       },
       {
-        "ordinal": 9,
+        "ordinal": 8,
         "name": "cat_no",
         "type_info": "Text",
         "origin": {
@@ -138,7 +127,7 @@
         }
       },
       {
-        "ordinal": 10,
+        "ordinal": 9,
         "name": "released",
         "type_info": "Int2",
         "origin": {
@@ -149,8 +138,19 @@
         }
       },
       {
+        "ordinal": 10,
+        "name": "d_value_estimate",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "rec",
+            "name": "d_value_estimate"
+          }
+        }
+      },
+      {
         "ordinal": 11,
-        "name": "value",
+        "name": "d_value_uk",
         "type_info": "Int4",
         "origin": {
           "Table": {
@@ -161,6 +161,28 @@
       },
       {
         "ordinal": 12,
+        "name": "d_value_other",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "rec",
+            "name": "d_value_other"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "d_uri",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rec",
+            "name": "d_uri"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
         "name": "artists!: sqlx::types::Json<Vec<Artist>>",
         "type_info": "Jsonb",
         "origin": "Expression"
@@ -168,7 +190,22 @@
     ],
     "parameters": {
       "Left": [
-        "Int4"
+        {
+          "Custom": {
+            "name": "medium",
+            "kind": {
+              "Enum": [
+                "vinyl",
+                "flexidisc",
+                "cd",
+                "dvd",
+                "cassette"
+              ]
+            }
+          }
+        },
+        "Int4",
+        "Int8"
       ]
     },
     "nullable": [
@@ -180,12 +217,14 @@
       false,
       false,
       false,
-      false,
+      true,
+      true,
+      true,
       true,
       true,
       true,
       null
     ]
   },
-  "hash": "c90d1a19e6851c33a24ffba496834d2fb1929fb050e108981ac32545b56512c0"
+  "hash": "a69e8771202b8f0fc03005c19f31f8e08cd66e749a65bbeb7926fbcf35bb99ed"
 }
